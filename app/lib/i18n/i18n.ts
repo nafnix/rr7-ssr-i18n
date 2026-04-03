@@ -7,9 +7,6 @@ export function createI18nInstance(locale: Locale, messages: Messages) {
 
 export const loadMessages = async (locale: Locale): Promise<Messages> => {
   if (!supportedLocales.includes(locale)) {
-    console.warn(
-      `Locale "${locale}" not supported, falling back to "${defaultLocale}"`,
-    );
     locale = defaultLocale;
   }
 

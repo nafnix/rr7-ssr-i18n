@@ -1,5 +1,5 @@
 import { i18n } from "@lingui/core";
-import { type Locale } from "./config";
+import { supportedLocales, defaultLocale, type Locale } from "./config";
 import { loadMessages } from "./i18n";
 
 /**
@@ -17,6 +17,9 @@ export const i18nInstance = i18n;
  * @returns The configured i18n instance
  */
 export async function activateLocale(locale: Locale) {
+  if (!supportedLocales.includes(locale)) {
+    locale = defaultLocale;
+  }
   const { messages } = await import(`../../locales/${locale}.po`);
   i18nInstance.load(locale, messages);
   i18nInstance.activate(locale);

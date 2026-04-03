@@ -122,7 +122,7 @@ describe("change-language action", () => {
       expect(localeCookieHeader).toHaveBeenCalledWith(defaultLocale);
     });
 
-    test("should use provided locale even if unsupported", async () => {
+    test("should fallback to defaultLocale for unsupported locale", async () => {
       const formData = new FormData();
       formData.append(LOCALE_NAME, "fr");
 
@@ -134,7 +134,8 @@ describe("change-language action", () => {
       const { localeCookieHeader } = await import("~/lib/i18n/locale-cookie");
       await action({ request } as any);
 
-      expect(localeCookieHeader).toHaveBeenCalledWith("fr");
+      // SECURITY: Unsupported locales should fall back to defaultLocale
+      expect(localeCookieHeader).toHaveBeenCalledWith(defaultLocale);
     });
   });
 

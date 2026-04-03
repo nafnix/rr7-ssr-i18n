@@ -64,12 +64,10 @@ updates:
           - "minor"
           - "patch"
 
-      # i18next ecosystem
-      i18next-ecosystem:
+      # Lingui ecosystem
+      lingui-ecosystem:
         patterns:
-          - "i18next"
-          - "react-i18next"
-          - "i18next-*"
+          - "@lingui/*"
 
       # Development tools - ESLint
       dev-tools-eslint:
@@ -115,11 +113,8 @@ updates:
         update-types:
           - "version-update:semver-major"
 
-      # i18next - major API changes possible
-      - dependency-name: "i18next"
-        update-types:
-          - "version-update:semver-major"
-      - dependency-name: "react-i18next"
+      # Lingui - major API changes possible
+      - dependency-name: "@lingui/*"
         update-types:
           - "version-update:semver-major"
 

@@ -17,12 +17,16 @@ export function LanguageSwitcher() {
   const [locale, setLocale] = useState(routeLocale);
 
   async function changeLanguage(locale: Locale) {
-    await activateLocale(locale);
-    await fetcher.submit(
-      { [LOCALE_NAME]: locale },
-      { method: "POST", action: "/change-language" },
-    );
-    setLocale(locale);
+    try {
+      await activateLocale(locale);
+      await fetcher.submit(
+        { [LOCALE_NAME]: locale },
+        { method: "POST", action: "/change-language" },
+      );
+      setLocale(locale);
+    } catch (error) {
+      console.error("Failed to change language:", error);
+    }
   }
 
   return (

@@ -41,14 +41,10 @@ describe("i18n utilities", () => {
       }
     });
 
-    test("should warn and fallback for unsupported locale", async () => {
-      const warnSpy = vi.spyOn(console, "warn");
+    test("should fallback to defaultLocale for unsupported locale", async () => {
       const messages = await loadMessages("fr" as Locale);
-      expect(warnSpy).toHaveBeenCalledWith(
-        `Locale "fr" not supported, falling back to "${defaultLocale}"`,
-      );
       expect(messages).toBeDefined();
-      warnSpy.mockRestore();
+      expect(Object.keys(messages).length).toBeGreaterThan(0);
     });
 
     test("should return messages object", async () => {

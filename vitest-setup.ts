@@ -26,7 +26,7 @@ vi.mock("react-router", async (importOriginal) => {
       data: null,
     })),
     // Mock createCookie for server tests
-    createCookie: vi.fn((name: string, options: any) => ({
+    createCookie: vi.fn((name: string, options: Record<string, unknown>) => ({
       name,
       parse: vi.fn(async (cookieHeader: string | null) => {
         if (!cookieHeader) return null;
@@ -46,45 +46,49 @@ vi.mock("react-router", async (importOriginal) => {
       }),
     })),
     // Mock data function
-    data: vi.fn((data: any, init: any) => {
-      return new Response(JSON.stringify(data), {
-        status: init?.status || 200,
-        headers: init?.headers || {},
-      });
-    }),
+    data: vi.fn(
+      (data: unknown, init: { status?: number; headers?: HeadersInit }) => {
+        return new Response(JSON.stringify(data), {
+          status: init?.status || 200,
+          headers: init?.headers || {},
+        });
+      },
+    ),
   };
 });
 
 // Mock intl-parse-accept-language
 vi.mock("intl-parse-accept-language", () => ({
-  parseAcceptLanguage: vi.fn((header: string, options?: any) => {
-    if (!header) return [];
+  parseAcceptLanguage: vi.fn(
+    (header: string, options?: { validate?: (locales: string[]) => void }) => {
+      if (!header) return [];
 
-    // Parse Accept-Language header format: "en-US,en;q=0.9,zh;q=0.8"
-    const locales = header
-      .split(",")
-      .map((lang) => lang.trim().split(";")[0].trim())
-      .filter((lang) => lang !== "*")
-      .map((lang) => {
-        // Normalize locale codes (en-US -> en)
-        const base = lang.split("-")[0];
-        return base;
-      });
+      // Parse Accept-Language header format: "en-US,en;q=0.9,zh;q=0.8"
+      const locales = header
+        .split(",")
+        .map((lang) => lang.trim().split(";")[0].trim())
+        .filter((lang) => lang !== "*")
+        .map((lang) => {
+          // Normalize locale codes (en-US -> en)
+          const base = lang.split("-")[0];
+          return base;
+        });
 
-    // Apply validation if provided
-    if (options?.validate) {
-      return locales.filter((locale) => {
-        try {
-          options.validate([locale]);
-          return true;
-        } catch {
-          return false;
-        }
-      });
-    }
+      // Apply validation if provided
+      if (options?.validate) {
+        return locales.filter((locale) => {
+          try {
+            options.validate!([locale]);
+            return true;
+          } catch {
+            return false;
+          }
+        });
+      }
 
-    return locales;
-  }),
+      return locales;
+    },
+  ),
 }));
 
 // Mock Lingui i18n core
@@ -97,12 +101,14 @@ vi.mock("@lingui/core", async (importOriginal) => {
       load: vi.fn(),
       activate: vi.fn(),
     },
-    setupI18n: vi.fn((config: any) => ({
-      locale: config.locale,
-      messages: config.messages,
-      load: vi.fn(),
-      activate: vi.fn(),
-    })),
+    setupI18n: vi.fn(
+      (config: { locale?: string; messages?: Record<string, string> }) => ({
+        locale: config.locale,
+        messages: config.messages,
+        load: vi.fn(),
+        activate: vi.fn(),
+      }),
+    ),
   };
 });
 

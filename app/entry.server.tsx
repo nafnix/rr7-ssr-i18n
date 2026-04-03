@@ -9,6 +9,7 @@ import { renderToPipeableStream } from "react-dom/server";
 import { I18nProvider } from "@lingui/react";
 import { detectLocale } from "./lib/i18n/i18n.server";
 import { initI18n, i18nInstance } from "./lib/i18n/i18n-instance";
+import { applySecurityHeaders } from "./lib/security-headers";
 
 export const streamTimeout = 5_000;
 
@@ -46,6 +47,7 @@ export default async function handleRequest(
           const stream = createReadableStreamFromReadable(body);
 
           responseHeaders.set("Content-Type", "text/html");
+          applySecurityHeaders(responseHeaders);
 
           resolve(
             new Response(stream, {
@@ -61,10 +63,7 @@ export default async function handleRequest(
         },
         onError(error: unknown) {
           responseStatusCode = 500;
-          // Log streaming rendering errors from inside the shell.  Don't log
-          // errors encountered during initial shell rendering since they'll
-          // reject and get logged in handleDocumentRequest.
-          if (shellRendered) {
+          if (shellRendered && import.meta.env.DEV) {
             console.error(error);
           }
         },
