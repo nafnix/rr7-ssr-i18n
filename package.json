@@ -1,5 +1,5 @@
 {
-  "name": "rr7-spa-i18n",
+  "name": "rr7-ssr-i18n",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.32.0",
