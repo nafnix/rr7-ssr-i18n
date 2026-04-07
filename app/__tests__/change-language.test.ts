@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* oxlint-disable @typescript-eslint/no-explicit-any */
 import { describe, test, expect, vi, beforeEach } from "vitest";
 import { action } from "~/routes/change-language";
 import { defaultLocale, LOCALE_NAME, type Locale } from "~/lib/i18n/config";

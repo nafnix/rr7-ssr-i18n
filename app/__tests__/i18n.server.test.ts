@@ -1,7 +1,7 @@
 /**
  * @vitest-environment node
  */
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* oxlint-disable @typescript-eslint/no-explicit-any */
 import { describe, test, expect, vi, beforeEach } from "vitest";
 import { detectLocale } from "~/lib/i18n/i18n.server";
 import { defaultLocale, supportedLocales } from "~/lib/i18n/config";
