@@ -32,8 +32,8 @@
   },
   "devDependencies": {
     "@babel/preset-typescript": "^7.28.5",
-    "@eslint/json": "^0.14.0",
-    "@eslint/markdown": "^7.5.1",
+    "@eslint/json": "^1.2.0",
+    "@eslint/markdown": "^8.0.0",
     "@lingui/babel-plugin-lingui-macro": "^5.9.4",
     "@lingui/cli": "^5.9.4",
     "@lingui/vite-plugin": "^5.9.4",
